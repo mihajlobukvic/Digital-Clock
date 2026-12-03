@@ -23,15 +23,17 @@ function formatCentralEuropeTime(date, is24Hour) {
 }
 
 export default function Body({ is24Hour }) {
-  const [time, setTime] = useState(() =>
-    formatCentralEuropeTime(new Date(), is24Hour),
-  );
-  const [dateText] = useState(() => formatCentralEuropeDate(new Date()));
+  const getCurrentTime = () =>
+    formatCentralEuropeTime(new Date(), is24Hour);
+
+  const [time, setTime] = useState(getCurrentTime);
+  const dateText = formatCentralEuropeDate(new Date());
 
   useEffect(() => {
     document.title = time;
+
     const updateClock = () => {
-      setTime(formatCentralEuropeTime(new Date(), is24Hour));
+      setTime(getCurrentTime());
     };
 
     updateClock();
